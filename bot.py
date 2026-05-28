@@ -1,9 +1,26 @@
 import telebot
 from telebot.types import ReplyKeyboardMarkup, KeyboardButton, InlineKeyboardMarkup, InlineKeyboardButton
 import sqlite3
+import requests
+
+# ===== НАСТРОЙКА ПРОКСИ =====
+PROXY_URL = "socks5://user:pass@ip:port"  # Замени на свои данные
+# Если прокси без логина/пароля: "socks5://ip:port"
+
+# Настройка сессии с прокси
+session = requests.Session()
+session.proxies = {
+    'http': PROXY_URL,
+    'https': PROXY_URL
+}
+session.verify = True
 
 TOKEN = "8950396004:AAG5KMaoz_PoAZ0jPY2PKr04nBt4iDdo7jU"
 bot = telebot.TeleBot(TOKEN)
+# ===== ПРИМЕНЯЕМ ПРОКСИ К БОТУ =====
+from telebot import apihelper
+apihelper.proxy = {'https': PROXY_URL}
+# =================================
 
 # ПРАЙС
 PRICE_LIST = {
